@@ -1,0 +1,1073 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>نیازسنجی آماده‌سازی کینزیوتیپ</title>
+  <style>
+    :root {
+      --bg: #070d19;
+      --surface: #0f1829;
+      --q-card: #16233a;
+      --opt-bg: #0b1322;
+      --text: #f8fafc;
+      --muted: #9fb0c7;
+      --accent: #38bdf8;
+      --accent-2: #22c55e;
+      --cond-accent: #f59e0b;
+      --border: rgba(148, 163, 184, 0.22);
+      --q-border: rgba(56, 189, 248, 0.34);
+      --danger: #f87171;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, "Vazirmatn", "Segoe UI", sans-serif;
+      color: var(--text);
+      background:
+        radial-gradient(circle at 12% 10%, rgba(56, 189, 248, 0.16), transparent 38%),
+        radial-gradient(circle at 88% 8%, rgba(34, 197, 94, 0.12), transparent 35%),
+        var(--bg);
+      min-height: 100vh;
+      padding: 24px 14px 72px;
+    }
+
+    .wrap { max-width: 900px; margin: 0 auto; }
+
+    .hero {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 18px;
+      align-items: center;
+      background: linear-gradient(140deg, rgba(22, 35, 58, 0.95), rgba(11, 18, 32, 0.98));
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: 24px;
+      box-shadow: 0 22px 55px rgba(0, 0, 0, 0.38);
+      animation: fadeSlide 0.5s ease both;
+    }
+
+    .chip {
+      display: inline-block;
+      font-size: 12px;
+      color: var(--accent);
+      background: rgba(56, 189, 248, 0.14);
+      border: 1px solid rgba(56, 189, 248, 0.38);
+      padding: 4px 12px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+    }
+
+    h1 { margin: 0 0 8px; font-size: 1.42rem; line-height: 1.4; }
+    .sub { margin: 0; color: var(--muted); font-size: 0.94rem; line-height: 1.7; }
+
+    .hero-art {
+      width: 92px;
+      height: 92px;
+      border-radius: 20px;
+      background: rgba(11, 19, 34, 0.92);
+      border: 1px solid var(--border);
+      display: grid;
+      place-items: center;
+      animation: floatY 4.4s ease-in-out infinite;
+    }
+
+    .role-gateway {
+      margin-top: 20px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: 24px;
+      animation: fadeSlide 0.4s ease both;
+    }
+
+    .role-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+
+    .role-card {
+      text-align: center;
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      background: var(--q-card);
+      color: var(--text);
+      border-radius: 18px;
+      padding: 22px 18px;
+      cursor: pointer;
+      font-size: 1.04rem;
+      font-weight: 700;
+      transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .role-card:hover {
+      transform: translateY(-3px);
+      border-color: var(--accent);
+      box-shadow: 0 14px 30px rgba(0, 0, 0, 0.32);
+    }
+
+    /* نوار پیشرفت چسبنده در طول اسکرول */
+    .sticky-progress {
+      display: none;
+      position: sticky;
+      top: 10px;
+      z-index: 40;
+      margin: 18px 0 16px;
+      padding: 12px 16px;
+      border-radius: 16px;
+      background: rgba(9, 16, 30, 0.9);
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.4);
+    }
+
+    .sticky-progress.active { display: block; }
+
+    .progress-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.85rem;
+      color: #e2e8f0;
+      margin-bottom: 8px;
+      font-weight: 600;
+    }
+
+    .progress-percent { color: var(--accent); font-variant-numeric: tabular-nums; }
+
+    .progress-box {
+      height: 8px;
+      background: rgba(148, 163, 184, 0.22);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--accent), var(--accent-2));
+      transition: width 0.28s ease;
+    }
+
+    form.survey {
+      display: none;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: 22px;
+      animation: fadeSlide 0.35s ease both;
+    }
+
+    form.survey.active { display: block; }
+
+    .form-title { margin: 0 0 16px; font-size: 1.18rem; color: var(--accent); }
+
+    .consent {
+      display: flex;
+      gap: 12px;
+      align-items: flex-start;
+      padding: 15px 16px;
+      border-radius: 16px;
+      background: rgba(56, 189, 248, 0.11);
+      border: 1px solid rgba(56, 189, 248, 0.42);
+      margin-bottom: 16px;
+      font-size: 0.92rem;
+      line-height: 1.65;
+    }
+
+    /* کارت مجزا برای صورت سؤال تا از گزینه‌ها کاملاً متمایز باشد */
+    .q {
+      background: var(--q-card);
+      border: 1px solid var(--q-border);
+      border-right: 4px solid var(--accent);
+      border-radius: 18px;
+      padding: 18px;
+      margin-bottom: 16px;
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.18);
+    }
+
+    .q:last-of-type { margin-bottom: 4px; }
+
+    .q-label {
+      display: block;
+      font-weight: 800;
+      color: #ffffff;
+      padding-bottom: 10px;
+      margin-bottom: 12px;
+      border-bottom: 1px solid rgba(148, 163, 184, 0.2);
+      line-height: 1.65;
+      font-size: 1rem;
+    }
+
+    .helper-box {
+      margin: 0 0 14px;
+      padding: 10px 14px;
+      border-radius: 12px;
+      background: rgba(7, 13, 25, 0.55);
+      border: 1px dashed rgba(148, 163, 184, 0.32);
+      color: #cbd5e1;
+      font-size: 0.87rem;
+      line-height: 1.65;
+    }
+
+    .req { color: var(--danger); margin-left: 4px; }
+
+    textarea {
+      width: 100%;
+      background: var(--opt-bg);
+      color: var(--text);
+      border: 1px solid rgba(148, 163, 184, 0.32);
+      border-radius: 12px;
+      padding: 11px 13px;
+      font-family: inherit;
+      font-size: 0.94rem;
+    }
+
+    .choice-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 9px; }
+
+    .choice-opt {
+      display: flex;
+      gap: 9px;
+      align-items: center;
+      padding: 12px 13px;
+      border-radius: 13px;
+      border: 1px solid rgba(148, 163, 184, 0.2);
+      background: var(--opt-bg);
+      cursor: pointer;
+      font-size: 0.9rem;
+      line-height: 1.45;
+      transition: border-color 0.2s ease, background 0.2s ease;
+    }
+
+    .choice-opt:hover { border-color: rgba(56, 189, 248, 0.65); background: #101c33; }
+
+    .body-map-layout {
+      display: grid;
+      grid-template-columns: 320px 1fr;
+      gap: 16px;
+      align-items: start;
+    }
+
+    .body-map-card {
+      background: var(--opt-bg);
+      border: 1px solid rgba(148, 163, 184, 0.25);
+      border-radius: 16px;
+      padding: 12px;
+      text-align: center;
+    }
+
+    .body-map-views { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    .view-label { font-size: 0.76rem; color: var(--muted); margin-bottom: 4px; }
+
+    .zone-hotspot {
+      cursor: pointer;
+      transition: opacity 0.2s ease, fill 0.2s ease;
+    }
+
+    .zone-hotspot:hover { opacity: 1; }
+    .zone-hotspot.active {
+      fill: #22c55e !important;
+      stroke: #f8fafc;
+      stroke-width: 2;
+    }
+
+    .body-map-card small {
+      display: block;
+      color: var(--muted);
+      margin-top: 8px;
+      font-size: 0.76rem;
+      line-height: 1.5;
+    }
+
+    .scale-5 { display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; }
+
+    .opt {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 12px 8px;
+      border-radius: 12px;
+      border: 1px solid rgba(148, 163, 184, 0.2);
+      background: var(--opt-bg);
+      cursor: pointer;
+      font-size: 0.86rem;
+      text-align: center;
+      transition: border-color 0.2s ease, background 0.2s ease;
+    }
+
+    .opt:hover { border-color: rgba(56, 189, 248, 0.65); background: #101c33; }
+
+    /* کادر مستقل و برجسته برای سؤال شرطی تجربه همه الگوها */
+    .gate-trigger-box {
+      margin-top: 18px;
+      padding: 15px 16px;
+      border-radius: 16px;
+      background: rgba(245, 158, 11, 0.12);
+      border: 1.5px solid rgba(245, 158, 11, 0.65);
+    }
+
+    .gate-badge {
+      display: inline-block;
+      font-size: 0.76rem;
+      font-weight: 700;
+      color: #fde68a;
+      background: rgba(245, 158, 11, 0.24);
+      border-radius: 999px;
+      padding: 2px 10px;
+      margin-bottom: 8px;
+    }
+
+    .gate-trigger-label {
+      display: flex;
+      gap: 10px;
+      align-items: center;
+      cursor: pointer;
+      font-weight: 700;
+      color: #fffbeb;
+      line-height: 1.6;
+      font-size: 0.95rem;
+    }
+
+    .conditional-box {
+      display: none;
+      margin-top: 12px;
+      padding: 16px;
+      border-radius: 16px;
+      background: rgba(11, 19, 34, 0.92);
+      border: 1.5px solid rgba(245, 158, 11, 0.55);
+      animation: fadeSlide 0.3s ease both;
+    }
+
+    .conditional-box.active { display: block; }
+
+    .pattern-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
+
+    .pattern-opt {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 12px 13px;
+      border-radius: 14px;
+      border: 1px solid rgba(148, 163, 184, 0.22);
+      background: var(--opt-bg);
+      cursor: pointer;
+      font-size: 0.9rem;
+      transition: border-color 0.2s ease, background 0.2s ease;
+    }
+
+    .pattern-opt:hover { border-color: rgba(56, 189, 248, 0.65); }
+
+    .choice-opt input, .opt input, .pattern-opt input { accent-color: var(--accent); }
+    .gate-trigger-label input { accent-color: var(--cond-accent); width: 18px; height: 18px; flex-shrink: 0; }
+
+    .sub-q { margin-top: 14px; padding-top: 12px; border-top: 1px dashed rgba(148, 163, 184, 0.22); }
+    .sub-title { display: block; color: #e2e8f0; font-weight: 700; font-size: 0.92rem; margin-bottom: 4px; }
+    .sub-q small { display: block; color: var(--muted); margin-bottom: 8px; line-height: 1.5; }
+
+    .submit-btn {
+      width: 100%;
+      margin-top: 18px;
+      padding: 14px 18px;
+      border: none;
+      border-radius: 14px;
+      font-size: 1rem;
+      font-weight: 700;
+      color: #06121f;
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      cursor: pointer;
+      transition: transform 0.16s ease, opacity 0.2s ease;
+    }
+
+    .submit-btn:hover { transform: translateY(-1px); }
+    .submit-btn:disabled { opacity: 0.6; cursor: not-allowed; }
+
+    .msg {
+      margin-top: 14px;
+      padding: 14px 16px;
+      border-radius: 12px;
+      font-size: 0.94rem;
+      display: none;
+      line-height: 1.7;
+    }
+
+    .msg.ok { display: block; background: rgba(34, 197, 94, 0.15); border: 1px solid rgba(34, 197, 94, 0.45); color: #bbf7d0; }
+    .msg.err { display: block; background: rgba(248, 113, 113, 0.15); border: 1px solid rgba(248, 113, 113, 0.45); color: #fecaca; }
+
+    @keyframes fadeSlide {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes floatY {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-6px); }
+    }
+
+    @media (max-width: 780px) {
+      .hero, .body-map-layout { grid-template-columns: 1fr; }
+      .hero-art, .body-map-card { justify-self: center; width: 100%; max-width: 340px; }
+      .role-grid, .choice-grid, .pattern-grid { grid-template-columns: 1fr; }
+      .scale-5 { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header class="hero">
+      <div>
+        <div class="chip">نیازسنجی پژوهشی • ناشناس</div>
+        <h1>ارزیابی گلوگاه‌های زمانی و کیفی آماده‌سازی کینزیوتیپ</h1>
+        <p class="sub">
+          این پرسشنامه برای بررسی چالش‌های اجرایی، صف انتظار، خطای نصب و ریسک‌های برش نوار در محیط‌های ورزشی و کلینیکی طراحی شده است. هر فرد صرفاً یک پرسشنامه را تکمیل می‌کند.
+        </p>
+      </div>
+      <div class="hero-art" aria-hidden="true">
+        <svg width="54" height="54" viewBox="0 0 64 64" fill="none">
+          <rect x="9" y="16" width="46" height="13" rx="6.5" fill="#38bdf8" fill-opacity="0.22" stroke="#38bdf8" stroke-width="2.4"/>
+          <rect x="15" y="36" width="34" height="12" rx="6" fill="#22c55e" fill-opacity="0.22" stroke="#22c55e" stroke-width="2.4"/>
+          <path d="M19 22.5H45" stroke="#f8fafc" stroke-width="2" stroke-dasharray="4 4" stroke-linecap="round"/>
+        </svg>
+      </div>
+    </header>
+
+    <section class="role-gateway" id="roleGateway">
+      <div class="role-grid">
+        <button class="role-card" type="button" data-role="athletes">ورزشکار هستم</button>
+        <button class="role-card" type="button" data-role="clinicians">تایپیست، پزشک‌یار، فیزیوتراپ هستم</button>
+      </div>
+    </section>
+
+    <div class="sticky-progress" id="progressWrap" aria-live="polite">
+      <div class="progress-meta">
+        <span id="progressRoleLabel">پیشرفت تکمیل فرم</span>
+        <span class="progress-percent" id="progressText">۰٪</span>
+      </div>
+      <div class="progress-box"><div class="progress-fill" id="progressFill"></div></div>
+    </div>
+
+    <!-- فرم ورزشکاران -->
+    <form class="survey" id="form-athletes" data-group="athletes" novalidate>
+      <h2 class="form-title">پرسشنامه ورزشکاران</h2>
+
+      <div class="consent">
+        <input type="checkbox" id="A0" name="A0_consent" required />
+        <label for="A0"><span class="req">*</span> موافقم که پاسخ‌هایم به‌صورت کاملاً ناشناس و صرفاً برای تحلیل آماری و پژوهشی استفاده شود.</label>
+      </div>
+
+      <div class="q">
+        <label class="q-label"><span class="req">*</span> ۱. وضعیت فعالیت ورزشی و سابقه ورزشی شما چگونه است؟</label>
+        <div class="helper-box">منظور از سابقه ورزشی، حضور در تمرینات منظم، اردوهای تیمی یا مسابقات رسمی/دانشگاهی است.</div>
+        <div class="choice-grid">
+          <label class="choice-opt"><input type="radio" name="A1_activity_status" value="active_with_camp" required />ورزشکار فعال با سابقه اردو یا مسابقه</label>
+          <label class="choice-opt"><input type="radio" name="A1_activity_status" value="past_camp_only" required />دارای سابقه اردو یا مسابقه (در حال حاضر فعالیت کمتر)</label>
+          <label class="choice-opt"><input type="radio" name="A1_activity_status" value="recreational" required />ورزشکار باشگاهی یا تفریحی بدون سابقه اردو</label>
+        </div>
+      </div>
+
+      <div class="q">
+        <label class="q-label"><span class="req">*</span> ۲. نیاز شما به کینزیوتیپ چقدر است؟</label>
+        <div class="helper-box">در تمرینات، دوران بازتوانی یا روزهای مسابقه معمولاً چقدر به استفاده از کینزیوتیپ نیاز پیدا می‌کنید؟</div>
+        <div class="choice-grid">
+          <label class="choice-opt"><input type="radio" name="A2_frequency" value="lt_monthly" required />کمتر از یک بار در ماه</label>
+          <label class="choice-opt"><input type="radio" name="A2_frequency" value="1_3_monthly" required />یک تا سه بار در ماه</label>
+          <label class="choice-opt"><input type="radio" name="A2_frequency" value="weekly" required />هفتگی در طول فصل تمرینی</label>
+          <label class="choice-opt"><input type="radio" name="A2_frequency" value="multi_weekly_camp" required />چند بار در هفته (به‌ویژه در اردو و مسابقات)</label>
+        </div>
+      </div>
+
+      <div class="q">
+        <label class="q-label"><span class="req">*</span> ۳. تأخیر یا حذف نوبت به دلیل کمبود وقت کادر تیپ، پزشک‌یار یا فیزیوتراپ قبل از مسابقه یا تمرین چقدر رخ داده است؟</label>
+        <div class="helper-box">اگر به دلیل شلوغی، زمان کم یا طولانی شدن آماده‌سازیِ سایر ورزشکاران نوبت شما عقب افتاد یا لغو شد، گزینه متناسب را بزنید.</div>
+        <div class="scale-5">
+          <label class="opt"><input type="radio" name="A3_delay" value="1" required />هرگز</label>
+          <label class="opt"><input type="radio" name="A3_delay" value="2" />به‌ندرت</label>
+          <label class="opt"><input type="radio" name="A3_delay" value="3" />گاهی</label>
+          <label class="opt"><input type="radio" name="A3_delay" value="4" />زیاد</label>
+          <label class="opt"><input type="radio" name="A3_delay" value="5" />همیشه</label>
+        </div>
+      </div>
+
+      <div class="q">
+        <label class="q-label"><span class="req">*</span> ۴. در زمان کمبود وقت کادر، معمولاً چه اقدام جایگزینی انجام داده‌اید؟</label>
+        <div class="choice-grid">
+          <label class="choice-opt"><input type="radio" name="A4_fallback" value="self_apply" required />خودم نوار را برش دادم و نصب کردم</label>
+          <label class="choice-opt"><input type="radio" name="A4_fallback" value="teammate" required />از هم‌تیمی یا فرد غیرمتخصص کمک گرفتم</label>
+          <label class="choice-opt"><input type="radio" name="A4_fallback" value="skipped" required />کلاً از کینزیوتیپ استفاده نکردم</label>
+          <label class="choice-opt"><input type="radio" name="A4_fallback" value="waited_ok" required />منتظر ماندم و مشکلی پیش نیامد</label>
+        </div>
+      </div>
+
+      <div class="q">
+        <label class="q-label"><span class="req">*</span> ۵. وقتی تیپ توسط خودتان یا هم‌تیمی نصب شد، نسبت به نصبِ کادر متخصص چقدر احتمال داشت همان روز نیاز به اصلاح یا جدا کردن داشته باشد؟</label>
+        <div class="scale-5">
+          <label class="opt"><input type="radio" name="A5_rework_prob" value="1" required />بسیار کمتر</label>
+          <label class="opt"><input type="radio" name="A5_rework_prob" value="2" />کمتر</label>
+          <label class="opt"><input type="radio" name="A5_rework_prob" value="3" />مشابه</label>
+          <label class="opt"><input type="radio" name="A5_rework_prob" value="4" />بیشتر</label>
+          <label class="opt"><input type="radio" name="A5_rework_prob" value="5" />بسیار بیشتر یا نامرتبط</label>
+        </div>
+      </div>
+
+      <div class="q">
+        <label class="q-label"><span class="req">*</span> ۶. در زمان عجله یا شلوغی، کدام ایرادهای اجرایی را تجربه کرده‌اید؟ (امکان انتخاب چند گزینه)</label>
+        <div class="choice-grid" data-required-group="A6_issues">
+          <label class="choice-opt"><input type="checkbox" name="A6_issues" value="early_peel" />کنده‌شدن زودرس لبه‌ها</label>
+          <label class="choice-opt"><input type="checkbox" name="A6_issues" value="creasing" />چروک یا تاخوردگی روی پوست</label>
+          <label class="choice-opt"><input type="checkbox" name="A6_issues" value="frayed_edges" />لبه‌های نامرتب یا پرزدار</label>
+          <label class="choice-opt"><input type="checkbox" name="A6_issues" value="bad_tension" />کشش نامناسب یا غیریکنواخت</label>
+          <label class="choice-opt"><input type="checkbox" name="A6_issues" value="none" />هیچ‌کدام از این موارد</label>
+        </div>
+      </div>
+
+      <div class="q">
+        <label class="q-label"><span class="req">*</span> ۷. بیشترِ موارد کنده‌شدن زودرس یا ناهماهنگی را در کدام نواحی تجربه کرده‌اید؟</label>
+        <div class="helper-box">در این بادی‌چارت، اندام چپ و راست تفاوتی ندارند؛ می‌توانید روی نمای جلو یا پشت کلیک کنید یا گزینه متناظر را انتخاب نمایید.</div>
+
+        <div class="body-map-layout">
+          <div class="body-map-card">
+            <div class="body-map-views">
+              <div>
+                <div class="view-label">نمای جلو</div>
+                <svg id="bodyMapFront" width="135" height="220" viewBox="0 0 135 220" fill="none" aria-label="بادی‌چارت نمای جلو">
+                  <circle cx="67.5" cy="18" r="10" fill="#334155"/>
+                  <rect class="zone-hotspot" data-zone="chest" x="45" y="34" width="45" height="32" rx="8" fill="#38bdf8" fill-opacity="0.55"/>
+                  <circle class="zone-hotspot" data-zone="arm_shoulder" cx="35" cy="44" r="8" fill="#60a5fa" fill-opacity="0.75"/>
+                  <circle class="zone-hotspot" data-zone="arm_shoulder" cx="100" cy="44" r="8" fill="#60a5fa" fill-opacity="0.75"/>
+                  <rect class="zone-hotspot" data-zone="arm_shoulder" x="26" y="54" width="14" height="34" rx="6" fill="#60a5fa" fill-opacity="0.65"/>
+                  <rect class="zone-hotspot" data-zone="arm_shoulder" x="95" y="54" width="14" height="34" rx="6" fill="#60a5fa" fill-opacity="0.65"/>
+                  <rect class="zone-hotspot" data-zone="forearm_elbow" x="21" y="92" width="14" height="44" rx="6" fill="#a78bfa" fill-opacity="0.65"/>
+                  <rect class="zone-hotspot" data-zone="forearm_elbow" x="100" y="92" width="14" height="44" rx="6" fill="#a78bfa" fill-opacity="0.65"/>
+                  <ellipse class="zone-hotspot" data-zone="hand_wrist" cx="25" cy="148" rx="8" ry="12" fill="#f472b6" fill-opacity="0.75"/>
+                  <ellipse class="zone-hotspot" data-zone="hand_wrist" cx="110" cy="148" rx="8" ry="12" fill="#f472b6" fill-opacity="0.75"/>
+                  <rect class="zone-hotspot" data-zone="thigh" x="45" y="96" width="19" height="46" rx="7" fill="#fbbf24" fill-opacity="0.65"/>
+                  <rect class="zone-hotspot" data-zone="thigh" x="71" y="96" width="19" height="46" rx="7" fill="#fbbf24" fill-opacity="0.65"/>
+                  <circle class="zone-hotspot" data-zone="knee" cx="54.5" cy="151" r="8" fill="#22c55e" fill-opacity="0.8"/>
+                  <circle class="zone-hotspot" data-zone="knee" cx="80.5" cy="151" r="8" fill="#22c55e" fill-opacity="0.8"/>
+                  <rect class="zone-hotspot" data-zone="ankle" x="46" y="164" width="17" height="42" rx="6" fill="#fb923c" fill-opacity="0.7"/>
+                  <rect class="zone-hotspot" data-zone="ankle" x="72" y="164" width="17" height="42" rx="6" fill="#fb923c" fill-opacity="0.7"/>
+                </svg>
+              </div>
+              <div>
+                <div class="view-label">نمای پشت</div>
+                <svg id="bodyMapBack" width="135" height="220" viewBox="0 0 135 220" fill="none" aria-label="بادی‌چارت نمای پشت">
+                  <circle cx="67.5" cy="18" r="10" fill="#334155"/>
+                  <rect class="zone-hotspot" data-zone="back" x="45" y="34" width="45" height="60" rx="8" fill="#34d399" fill-opacity="0.55"/>
+                  <circle class="zone-hotspot" data-zone="arm_shoulder" cx="35" cy="44" r="8" fill="#60a5fa" fill-opacity="0.75"/>
+                  <circle class="zone-hotspot" data-zone="arm_shoulder" cx="100" cy="44" r="8" fill="#60a5fa" fill-opacity="0.75"/>
+                  <rect class="zone-hotspot" data-zone="arm_shoulder" x="26" y="54" width="14" height="34" rx="6" fill="#60a5fa" fill-opacity="0.65"/>
+                  <rect class="zone-hotspot" data-zone="arm_shoulder" x="95" y="54" width="14" height="34" rx="6" fill="#60a5fa" fill-opacity="0.65"/>
+                  <rect class="zone-hotspot" data-zone="forearm_elbow" x="21" y="92" width="14" height="44" rx="6" fill="#a78bfa" fill-opacity="0.65"/>
+                  <rect class="zone-hotspot" data-zone="forearm_elbow" x="100" y="92" width="14" height="44" rx="6" fill="#a78bfa" fill-opacity="0.65"/>
+                  <ellipse class="zone-hotspot" data-zone="hand_wrist" cx="25" cy="148" rx="8" ry="12" fill="#f472b6" fill-opacity="0.75"/>
+                  <ellipse class="zone-hotspot" data-zone="hand_wrist" cx="110" cy="148" rx="8" ry="12" fill="#f472b6" fill-opacity="0.75"/>
+                  <rect class="zone-hotspot" data-zone="thigh" x="45" y="98" width="19" height="44" rx="7" fill="#fbbf24" fill-opacity="0.65"/>
+                  <rect class="zone-hotspot" data-zone="thigh" x="71" y="98" width="19" height="44" rx="7" fill="#fbbf24" fill-opacity="0.65"/>
+                  <circle class="zone-hotspot" data-zone="knee" cx="54.5" cy="151" r="8" fill="#22c55e" fill-opacity="0.8"/>
+                  <circle class="zone-hotspot" data-zone="knee" cx="80.5" cy="151" r="8" fill="#22c55e" fill-opacity="0.8"/>
+                  <rect class="zone-hotspot" data-zone="ankle" x="46" y="164" width="17" height="42" rx="6" fill="#fb923c" fill-opacity="0.7"/>
+                  <rect class="zone-hotspot" data-zone="ankle" x="72" y="164" width="17" height="42" rx="6" fill="#fb923c" fill-opacity="0.7"/>
+                </svg>
+              </div>
+            </div>
+            <small>ناحیه انتخاب‌شده با رنگ سبز روشن هایلایت می‌شود.</small>
+          </div>
+
+          <div class="choice-grid">
+            <label class="choice-opt"><input type="radio" name="A7_regions" value="hand_wrist" required />دست و مچ</label>
+            <label class="choice-opt"><input type="radio" name="A7_regions" value="forearm_elbow" required />ساعد و آرنج</label>
+            <label class="choice-opt"><input type="radio" name="A7_regions" value="arm_shoulder" required />بازو و شانه</label>
+            <label class="choice-opt"><input type="radio" name="A7_regions" value="chest" required />ناحیه سینه</label>
+            <label class="choice-opt"><input type="radio" name="A7_regions" value="back" required />ناحیه پشت</label>
+            <label class="choice-opt"><input type="radio" name="A7_regions" value="thigh" required />ناحیه ران</label>
+            <label class="choice-opt"><input type="radio" name="A7_regions" value="knee" required />ناحیه زانو</label>
+            <label class="choice-opt"><input type="radio" name="A7_regions" value="ankle" required />ناحیه مچ پا</label>
+            <label class="choice-opt"><input type="radio" name="A7_regions" value="unsure" required />مشخص نیست یا تجربه‌ای ندارم</label>
+          </div>
+        </div>
+
+        <div class="gate-trigger-box">
+          <div class="gate-badge">سؤال شرطی • تجربهٔ انواع برش</div>
+          <label class="gate-trigger-label">
+            <input type="checkbox" id="A7_experienced_all" name="A7_experienced_all" value="yes" />
+            <span>آیا تجربهٔ هر چهار نوع برش کینزیوتیپ (تک‌نوار I، الگوی Y، چندشاخه Fan و چندتایی) را داشته‌اید؟ (برای پاسخ به سؤال بعدی تیک بزنید)</span>
+          </label>
+        </div>
+
+        <div class="conditional-box" id="conditionalPatternBox">
+          <label class="q-label" style="border-bottom-color:rgba(245,158,11,0.35);color:#fde68a;">بیشترین اتلاف وقت برای تیپ شدن محل مورد نظر از کدام نوع برش بوده است؟</label>
+          <div class="pattern-grid">
+            <label class="pattern-opt">
+              <input type="radio" name="A7b_slowest_pattern" value="I" />
+              <svg width="42" height="28" viewBox="0 0 44 32" fill="none" aria-hidden="true">
+                <rect x="4" y="11" width="36" height="10" rx="5" fill="#38bdf8" fill-opacity="0.25" stroke="#38bdf8" stroke-width="2"/>
+              </svg>
+              <span>تک‌نوار I</span>
+            </label>
+            <label class="pattern-opt">
+              <input type="radio" name="A7b_slowest_pattern" value="Y" />
+              <svg width="42" height="28" viewBox="0 0 44 32" fill="none" aria-hidden="true">
+                <path d="M4 16H20L38 6M20 16L38 26" stroke="#38bdf8" stroke-width="3" stroke-linecap="round"/>
+              </svg>
+              <span>الگوی Y</span>
+            </label>
+            <label class="pattern-opt">
+              <input type="radio" name="A7b_slowest_pattern" value="Fan" />
+              <svg width="42" height="28" viewBox="0 0 44 32" fill="none" aria-hidden="true">
+                <path d="M4 16H18L39 4M18 16L39 11M18 16L39 21M18 16L39 28" stroke="#22c55e" stroke-width="2.2" stroke-linecap="round"/>
+              </svg>
+              <span>چندشاخه Fan (فن)</span>
+            </label>
+            <label class="pattern-opt">
+              <input type="radio" name="A7b_slowest_pattern" value="multi_piece" />
+              <svg width="42" height="28" viewBox="0 0 44 32" fill="none" aria-hidden="true">
+                <rect x="4" y="5" width="36" height="8" rx="4" fill="#38bdf8" fill-opacity="0.25" stroke="#38bdf8" stroke-width="1.8"/>
+                <rect x="4" y="19" width="36" height="8" rx="4" fill="#22c55e" fill-opacity="0.25" stroke="#22c55e" stroke-width="1.8"/>
+              </svg>
+              <span>چندتایی / ترکیبی</span>
+            </label>
+          </div>
+        </div>
+      </div>
+
+      <div class="q">
+        <label class="q-label"><span class="req">*</span> ۸. آیا سابقه تحریک پوستی، خارش یا حساسیت به چسب‌های ورزشی دارید؟</label>
+        <div class="choice-grid">
+          <label class="choice-opt"><input type="radio" name="A8_skin_sensitivity" value="no" required />خیر، حساسیتی ندارم</label>
+          <label class="choice-opt"><input type="radio" name="A8_skin_sensitivity" value="mild" required />حساسیت یا خارش خفیف</label>
+          <label class="choice-opt"><input type="radio" name="A8_skin_sensitivity" value="high" required />حساسیت یا التهاب شدید</label>
+        </div>
+      </div>
+
+      <div class="q">
+        <label class="q-label"><span class="req">*</span> ۹. صف انتظار یا ناهماهنگی در دریافت تیپ چقدر برنامه گرم‌کردن یا آماده‌سازی ذهنی شما را مختل کرده است؟</label>
+        <div class="scale-5">
+          <label class="opt"><input type="radio" name="A9_warmup_disruption" value="1" required />اصلاً</label>
+          <label class="opt"><input type="radio" name="A9_warmup_disruption" value="2" />کم</label>
+          <label class="opt"><input type="radio" name="A9_warmup_disruption" value="3" />متوسط</label>
+          <label class="opt"><input type="radio" name="A9_warmup_disruption" value="4" />زیاد</label>
+          <label class="opt"><input type="radio" name="A9_warmup_disruption" value="5" />بسیار زیاد</label>
+        </div>
+      </div>
+
+      <div class="q">
+        <label class="q-label"><span class="req">*</span> ۱۰. چقدر با ضرورت وجود ابزار کمکی استانداردساز برای آماده‌سازی سریع‌تر و منظم‌تر نوار موافقید؟</label>
+        <div class="helper-box">منظور وسیله‌ای جانبی است که برش و گرد کردن لبه‌ها را یکنواخت‌تر و سریع‌تر کند تا کادر در زمان کوتاه‌تر به افراد بیشتری برسد.</div>
+        <div class="scale-5">
+          <label class="opt"><input type="radio" name="A10_need_score" value="1" required />کاملاً مخالف</label>
+          <label class="opt"><input type="radio" name="A10_need_score" value="2" />مخالف</label>
+          <label class="opt"><input type="radio" name="A10_need_score" value="3" />بی‌نظر</label>
+          <label class="opt"><input type="radio" name="A10_need_score" value="4" />موافق</label>
+          <label class="opt"><input type="radio" name="A10_need_score" value="5" />کاملاً موافق</label>
+        </div>
+        <div class="sub-q">
+          <small>توضیح تکمیلی (اختیاری)</small>
+          <textarea name="A10_note" rows="2" placeholder="اگر تجربه خاصی از انتظار یا برش نوار دارید بنویسید..."></textarea>
+        </div>
+      </div>
+
+      <button class="submit-btn" type="submit">ارسال پاسخ ورزشکار</button>
+      <div class="msg" role="status"></div>
+    </form>
+
+    <!-- فرم تایپیست‌ها، پزشک‌یاران و فیزیوتراپ‌ها -->
+    <form class="survey" id="form-clinicians" data-group="clinicians" novalidate>
+      <h2 class="form-title">پرسشنامه تایپیست‌ها، پزشک‌یاران و فیزیوتراپ‌ها</h2>
+
+      <div class="consent">
+        <input type="checkbox" id="C0" name="C0_consent" required />
+        <label for="C0"><span class="req">*</span> موافقم که پاسخ‌هایم به‌صورت کاملاً ناشناس و صرفاً برای تحلیل آماری و پژوهشی استفاده شود.</label>
+      </div>
+
+      <div class="q">
+        <label class="q-label"><span class="req">*</span> ۱. نقش اصلی شما در ارائه خدمات تیپینگ چیست؟</label>
+        <div class="choice-grid">
+          <label class="choice-opt"><input type="radio" name="C1_role" value="physiotherapist" required />فیزیوتراپ</label>
+          <label class="choice-opt"><input type="radio" name="C1_role" value="medic_aide" required />پزشک‌یار یا امدادگر تیم</label>
+          <label class="choice-opt"><input type="radio" name="C1_role" value="taping_tech" required />تایپیست یا مربی توان‌بخشی</label>
+        </div>
+      </div>
+
+      <div class="q">
+        <label class="q-label"><span class="req">*</span> ۲. محیط غالب کاری شما کدام است؟</label>
+        <div class="choice-grid">
+          <label class="choice-opt"><input type="radio" name="C2_setting" value="clinic" required />کلینیک فیزیوتراپی</label>
+          <label class="choice-opt"><input type="radio" name="C2_setting" value="camp_event" required />اردو و مسابقات ورزشی</label>
+          <label class="choice-opt"><input type="radio" name="C2_setting" value="both" required />ترکیبی (کلینیک و اعزام)</label>
+        </div>
+      </div>
+
+      <div class="q">
+        <label class="q-label"><span class="req">*</span> ۳. حجم کاری تقریبی شما در انجام کینزیوتیپ چقدر است؟</label>
+        <div class="choice-grid">
+          <label class="choice-opt"><input type="radio" name="C3_volume" value="lt_10_week" required />کمتر از ۱۰ مورد در هفته</label>
+          <label class="choice-opt"><input type="radio" name="C3_volume" value="10_30_week" required />۱۰ تا ۳۰ مورد در هفته</label>
+          <label class="choice-opt"><input type="radio" name="C3_volume" value="gt_30_week" required />بیش از ۳۰ مورد در هفته</label>
+          <label class="choice-opt"><input type="radio" name="C3_volume" value="peak_match_day" required />پرتراکم در روزهای مسابقه</label>
+        </div>
+      </div>
+
+      <div class="q">
+        <label class="q-label"><span class="req">*</span> ۴. در زمان اوج مراجعه، عامل اصلی توقف کدام موارد است؟ (امکان انتخاب چند گزینه)</label>
+        <div class="choice-grid" data-required-group="C4_peak_bottleneck">
+          <label class="choice-opt"><input type="checkbox" name="C4_peak_bottleneck" value="cut_and_round" />برش و گرد کردن گوشه‌های نوار</label>
+          <label class="choice-opt"><input type="checkbox" name="C4_peak_bottleneck" value="assessment_and_apply" />ارزیابی و نصب روی پوست</label>
+          <label class="choice-opt"><input type="checkbox" name="C4_peak_bottleneck" value="crowding_no_queue" />تراکم هم‌زمان مراجعان و نبود نوبت‌دهی</label>
+          <label class="choice-opt"><input type="checkbox" name="C4_peak_bottleneck" value="logistics_materials" />تدارکات و کمبود متریال</label>
+        </div>
+      </div>
+
+      <div class="q">
+        <label class="q-label"><span class="req">*</span> ۵. کدام الگوی برش بیشترین اتلاف وقت و خطای لبه‌ای را ایجاد می‌کند؟</label>
+        <div class="pattern-grid">
+          <label class="pattern-opt">
+            <input type="radio" name="C5_hardest_pattern" value="I" required />
+            <svg width="44" height="32" viewBox="0 0 44 32" fill="none" aria-hidden="true">
+              <rect x="4" y="11" width="36" height="10" rx="5" fill="#38bdf8" fill-opacity="0.25" stroke="#38bdf8" stroke-width="2"/>
+            </svg>
+            <span>تک‌نوار I</span>
+          </label>
+          <label class="pattern-opt">
+            <input type="radio" name="C5_hardest_pattern" value="paired" required />
+            <svg width="44" height="32" viewBox="0 0 44 32" fill="none" aria-hidden="true">
+              <rect x="4" y="5" width="36" height="8" rx="4" fill="#38bdf8" fill-opacity="0.25" stroke="#38bdf8" stroke-width="1.8"/>
+              <rect x="4" y="19" width="36" height="8" rx="4" fill="#22c55e" fill-opacity="0.25" stroke="#22c55e" stroke-width="1.8"/>
+            </svg>
+            <span>جفتی-متقارن</span>
+          </label>
+          <label class="pattern-opt">
+            <input type="radio" name="C5_hardest_pattern" value="Y" required />
+            <svg width="44" height="32" viewBox="0 0 44 32" fill="none" aria-hidden="true">
+              <path d="M4 16H20L38 6M20 16L38 26" stroke="#38bdf8" stroke-width="3" stroke-linecap="round"/>
+            </svg>
+            <span>الگوی Y</span>
+          </label>
+          <label class="pattern-opt">
+            <input type="radio" name="C5_hardest_pattern" value="Fan" required />
+            <svg width="44" height="32" viewBox="0 0 44 32" fill="none" aria-hidden="true">
+              <path d="M4 16H18L39 4M18 16L39 11M18 16L39 21M18 16L39 28" stroke="#22c55e" stroke-width="2.2" stroke-linecap="round"/>
+            </svg>
+            <span>چندشاخه Fan (فن)</span>
+          </label>
+        </div>
+      </div>
+
+      <div class="q">
+        <label class="q-label"><span class="req">*</span> ۶. فشار زمانیِ ناشی از مراحل آماده‌سازی نوار چقدر است؟</label>
+        <div class="scale-5">
+          <label class="opt"><input type="radio" name="C6_time_pressure" value="1" required />بسیار کم</label>
+          <label class="opt"><input type="radio" name="C6_time_pressure" value="2" />کم</label>
+          <label class="opt"><input type="radio" name="C6_time_pressure" value="3" />متوسط</label>
+          <label class="opt"><input type="radio" name="C6_time_pressure" value="4" />زیاد</label>
+          <label class="opt"><input type="radio" name="C6_time_pressure" value="5" />بسیار زیاد</label>
+        </div>
+      </div>
+
+      <div class="q">
+        <label class="q-label"><span class="req">*</span> ۷. ارزیابی خستگی عضلانی دست/مچ و چسبندگی یا کندی تیغ/قیچی در اثر چسب نوار</label>
+        <div class="sub-q">
+          <span class="sub-title">بخش الف: خستگی عضلانی دست و مچ</span>
+          <small>میزان خستگی ناشی از برش‌های طولی، شاخه‌ای و گرد کردن مکرر گوشه‌ها</small>
+          <div class="scale-5">
+            <label class="opt"><input type="radio" name="C7_fatigue_score" value="1" required />هرگز</label>
+            <label class="opt"><input type="radio" name="C7_fatigue_score" value="2" />به‌ندرت</label>
+            <label class="opt"><input type="radio" name="C7_fatigue_score" value="3" />گاهی</label>
+            <label class="opt"><input type="radio" name="C7_fatigue_score" value="4" />زیاد</label>
+            <label class="opt"><input type="radio" name="C7_fatigue_score" value="5" />همیشه</label>
+          </div>
+        </div>
+        <div class="sub-q">
+          <span class="sub-title">بخش ب: چسبندگی یا کندی تیغ/قیچی در اثر چسب نوار</span>
+          <small>میزان گیر کردن، پرزدهی یا کند شدن لبه ابزار برش در تماس با چسب اکریلیک</small>
+          <div class="scale-5">
+            <label class="opt"><input type="radio" name="C7_glue_blade_score" value="1" required />هرگز</label>
+            <label class="opt"><input type="radio" name="C7_glue_blade_score" value="2" />به‌ندرت</label>
+            <label class="opt"><input type="radio" name="C7_glue_blade_score" value="3" />گاهی</label>
+            <label class="opt"><input type="radio" name="C7_glue_blade_score" value="4" />زیاد</label>
+            <label class="opt"><input type="radio" name="C7_glue_blade_score" value="5" />همیشه</label>
+          </div>
+        </div>
+      </div>
+
+      <div class="q">
+        <label class="q-label"><span class="req">*</span> ۸. در شرایط عجله یا خستگی، چقدر با بریدگی سطحی انگشت، افتادن قیچی/تیغ یا تماس نوار با سطوح غیربهداشتی مواجه شده‌اید؟</label>
+        <div class="scale-5">
+          <label class="opt"><input type="radio" name="C8_safety_risk" value="1" required />هرگز</label>
+          <label class="opt"><input type="radio" name="C8_safety_risk" value="2" />به‌ندرت</label>
+          <label class="opt"><input type="radio" name="C8_safety_risk" value="3" />گاهی</label>
+          <label class="opt"><input type="radio" name="C8_safety_risk" value="4" />زیاد</label>
+          <label class="opt"><input type="radio" name="C8_safety_risk" value="5" />همیشه</label>
+        </div>
+      </div>
+
+      <div class="q">
+        <label class="q-label"><span class="req">*</span> ۹. مقایسه گلوگاه‌ها: کدام عامل بیشترین اختلال را در کار شما ایجاد می‌کند؟</label>
+        <div class="choice-grid">
+          <label class="choice-opt"><input type="radio" name="C9_dominant_bottleneck" value="prep_time" required />زمان برش و آماده‌سازی</label>
+          <label class="choice-opt"><input type="radio" name="C9_dominant_bottleneck" value="crowding" required />تراکم مراجعان</label>
+          <label class="choice-opt"><input type="radio" name="C9_dominant_bottleneck" value="blade_wear_waste" required />استهلاک قیچی و اتلاف نوار</label>
+          <label class="choice-opt"><input type="radio" name="C9_dominant_bottleneck" value="pattern_variety" required />تنوع الگوها</label>
+        </div>
+      </div>
+
+      <div class="q">
+        <label class="q-label"><span class="req">*</span> ۱۰. اگر ابزار ایمن برای استانداردسازی برش وجود داشته باشد، مهم‌ترین شرط پذیرش آن توسط شما چیست؟</label>
+        <div class="helper-box">منظور ویژگی تعیین‌کننده‌ای است که اگر وجود نداشته باشد، در عمل حاضر نیستید ابزار را جایگزین قیچی یا روش فعلی خود کنید.</div>
+        <div class="choice-grid">
+          <label class="choice-opt"><input type="radio" name="C10_adoption_driver" value="higher_speed" required />سرعت بالاتر آماده‌سازی در صف‌های پرتراکم</label>
+          <label class="choice-opt"><input type="radio" name="C10_adoption_driver" value="less_wrist_fatigue" required />کاهش محسوس خستگی مچ و دست</label>
+          <label class="choice-opt"><input type="radio" name="C10_adoption_driver" value="small_kit_footprint" required />حجم کم و حمل آسان در کیف اعزام یا کلینیک</label>
+          <label class="choice-opt"><input type="radio" name="C10_adoption_driver" value="low_cost_easy_clean" required />قیمت منطقی و تمیزکاری یا تعویض تیغه آسان</label>
+          <label class="choice-opt"><input type="radio" name="C10_adoption_driver" value="edge_safety_consistency" required />ایمنی بالاتر در برابر بریدگی و یکنواختی لبه‌ها</label>
+        </div>
+      </div>
+
+      <div class="q">
+        <label class="q-label"><span class="req">*</span> ۱۱. چقدر وجود ابزار کمکی استانداردساز برای آماده‌سازی نوار را ضروری می‌دانید؟</label>
+        <div class="helper-box">
+          منظور از «ابزار کمکی استانداردساز»، وسیله‌ای جانبی برای یکنواخت‌سازی برش طولی، شاخه‌ها یا گرد کردن گوشه‌های نوار است که هدفش کاهش خطای اپراتور، اتلاف نوار و فشار زمانی است (نه جایگزینی قضاوت بالینی یا تکنیک نصب).
+        </div>
+        <div class="scale-5">
+          <label class="opt"><input type="radio" name="C11_need_score" value="1" required />کاملاً مخالف</label>
+          <label class="opt"><input type="radio" name="C11_need_score" value="2" />مخالف</label>
+          <label class="opt"><input type="radio" name="C11_need_score" value="3" />بی‌نظر</label>
+          <label class="opt"><input type="radio" name="C11_need_score" value="4" />موافق</label>
+          <label class="opt"><input type="radio" name="C11_need_score" value="5" />کاملاً موافق</label>
+        </div>
+        <div class="sub-q">
+          <small>توضیح کوتاه (اختیاری)</small>
+          <textarea name="C11_note" rows="2" placeholder="سخت‌ترین بخش آماده‌سازی در کار شما چیست؟"></textarea>
+        </div>
+      </div>
+
+      <button class="submit-btn" type="submit">ارسال پاسخ درمانگر/تایپیست</button>
+      <div class="msg" role="status"></div>
+    </form>
+  </div>
+
+  <script>
+    const APPS_SCRIPT_URL = "REPLACE_WITH_YOUR_GOOGLE_APPS_SCRIPT_WEB_APP_URL";
+
+    const gateway = document.getElementById("roleGateway");
+    const progressWrap = document.getElementById("progressWrap");
+    const progressFill = document.getElementById("progressFill");
+    const progressText = document.getElementById("progressText");
+    const progressRoleLabel = document.getElementById("progressRoleLabel");
+    const forms = document.querySelectorAll("form.survey");
+
+    const experiencedAllCb = document.getElementById("A7_experienced_all");
+    const conditionalBox = document.getElementById("conditionalPatternBox");
+
+    let formStartTime = 0;
+    let roleLocked = false;
+
+    function toPersianDigits(str) {
+      return String(str).replace(/\d/g, (d) => "۰۱۲۳۴۵۶۷۸۹"[d]);
+    }
+
+    function getSessionId() {
+      const key = "kinesio_session_id_v1";
+      let id = localStorage.getItem(key);
+      if (!id) {
+        id = "S-" + Math.random().toString(36).substring(2, 10).toUpperCase();
+        localStorage.setItem(key, id);
+      }
+      return id;
+    }
+
+    function syncConditionalPattern() {
+      const active = Boolean(experiencedAllCb && experiencedAllCb.checked);
+      conditionalBox.classList.toggle("active", active);
+      conditionalBox.querySelectorAll('input[name="A7b_slowest_pattern"]').forEach((r) => {
+        r.required = active;
+        if (!active) r.checked = false;
+      });
+    }
+
+    function syncBodyMapHighlight() {
+      const selected = document.querySelector('input[name="A7_regions"]:checked')?.value || "";
+      document.querySelectorAll(".zone-hotspot").forEach((el) => {
+        el.classList.toggle("active", el.dataset.zone === selected);
+      });
+    }
+
+    document.querySelectorAll(".zone-hotspot").forEach((el) => {
+      el.addEventListener("click", () => {
+        const zone = el.dataset.zone;
+        const radio = document.querySelector(`input[name="A7_regions"][value="${zone}"]`);
+        if (radio) {
+          radio.checked = true;
+          syncBodyMapHighlight();
+          updateProgress();
+        }
+      });
+    });
+
+    experiencedAllCb?.addEventListener("change", () => {
+      syncConditionalPattern();
+      updateProgress();
+    });
+
+    function getActiveForm() {
+      return document.querySelector("form.survey.active");
+    }
+
+    function updateProgress() {
+      const form = getActiveForm();
+      if (!form) {
+        progressFill.style.width = "0%";
+        progressText.textContent = "۰٪";
+        return;
+      }
+
+      const reqEls = Array.from(form.querySelectorAll("[required]"));
+      const radioGroups = new Set();
+      let done = 0;
+
+      reqEls.forEach((el) => {
+        if (el.type === "radio") {
+          if (radioGroups.has(el.name)) return;
+          radioGroups.add(el.name);
+          if (form.querySelector(`input[name="${el.name}"]:checked`)) done++;
+        } else if (el.type === "checkbox") {
+          if (el.checked) done++;
+        } else if (el.value.trim() !== "") {
+          done++;
+        }
+      });
+
+      const multiReqs = Array.from(form.querySelectorAll("[data-required-group]"));
+      multiReqs.forEach((group) => {
+        if (group.querySelector("input:checked")) done++;
+      });
+
+      const total = radioGroups.size + reqEls.filter((i) => i.type !== "radio").length + multiReqs.length;
+      const pct = total ? Math.round((done / total) * 100) : 0;
+      progressFill.style.width = `${pct}%`;
+      progressText.textContent = `${toPersianDigits(pct)}٪`;
+    }
+
+    document.querySelectorAll(".role-card").forEach((card) => {
+      card.addEventListener("click", () => {
+        if (roleLocked) return;
+        roleLocked = true;
+        const role = card.dataset.role;
+        gateway.style.display = "none";
+        progressWrap.classList.add("active");
+        progressRoleLabel.textContent = role === "athletes"
+          ? "پیشرفت تکمیل فرم • ورزشکاران"
+          : "پیشرفت تکمیل فرم • تایپیست، پزشک‌یار و فیزیوتراپ";
+        forms.forEach((f) => f.classList.remove("active"));
+        document.getElementById(`form-${role}`).classList.add("active");
+        formStartTime = Date.now();
+        syncConditionalPattern();
+        syncBodyMapHighlight();
+        updateProgress();
+        window.scrollTo({ top: gateway.offsetTop - 16, behavior: "smooth" });
+      });
+    });
+
+    document.addEventListener("change", (e) => {
+      if (e.target.name === "A7_regions") syncBodyMapHighlight();
+      updateProgress();
+    });
+
+    forms.forEach((form) => {
+      form.addEventListener("submit", async (e) => {
+        e.preventDefault();
+        const msg = form.querySelector(".msg");
+        const btn = form.querySelector(".submit-btn");
+
+        const multiReqs = Array.from(form.querySelectorAll("[data-required-group]"));
+        for (const group of multiReqs) {
+          if (!group.querySelector("input:checked")) {
+            const code = group.dataset.requiredGroup.startsWith("C4") ? "۴ (در فرم درمانگر)" : "۶ (در فرم ورزشکار)";
+            msg.className = "msg err";
+            msg.textContent = `لطفاً در سوال ${code} حداقل یک گزینه را انتخاب کنید.`;
+            group.scrollIntoView({ behavior: "smooth", block: "center" });
+            return;
+          }
+        }
+
+        if (!form.checkValidity()) {
+          form.reportValidity();
+          return;
+        }
+
+        if (!APPS_SCRIPT_URL || APPS_SCRIPT_URL.includes("REPLACE_WITH")) {
+          msg.className = "msg err";
+          msg.textContent = "ابتدا آدرس Web App مربوط به Google Apps Script را در فایل تنظیم کنید.";
+          return;
+        }
+
+        const multiKeys = new Set(["A6_issues", "C4_peak_bottleneck"]);
+        const likertKeys = new Set([
+          "A3_delay", "A5_rework_prob", "A9_warmup_disruption", "A10_need_score",
+          "C6_time_pressure", "C7_fatigue_score", "C7_glue_blade_score", "C8_safety_risk", "C11_need_score"
+        ]);
+
+        const answers = {};
+        const fd = new FormData(form);
+        for (const [key, val] of fd.entries()) {
+          if (multiKeys.has(key)) {
+            answers[key] = answers[key] || [];
+            answers[key].push(val);
+          } else if (likertKeys.has(key)) {
+            answers[key] = Number(val);
+          } else {
+            answers[key] = val;
+          }
+        }
+
+        if (form.dataset.group === "athletes") {
+          answers.A0_consent = Boolean(form.querySelector("#A0").checked);
+          answers.A7_experienced_all = Boolean(experiencedAllCb?.checked);
+          if (!answers.A7_experienced_all) {
+            answers.A7b_slowest_pattern = "not_applicable";
+          }
+        } else {
+          answers.C0_consent = Boolean(form.querySelector("#C0").checked);
+        }
+
+        const prefix = form.dataset.group === "clinicians" ? "CLN" : "ATH";
+        const rand = Math.random().toString(36).substring(2, 6).toUpperCase();
+        const submissionId = `${prefix}-${Date.now().toString().slice(-6)}-${rand}`;
+
+        const payload = {
+          timestamp: new Date().toISOString(),
+          submission_id: submissionId,
+          session_id: getSessionId(),
+          duration_sec: formStartTime ? Math.round((Date.now() - formStartTime) / 1000) : 0,
+          schema_version: "final_v8",
+          group: form.dataset.group,
+          answers
+        };
+
+        btn.disabled = true;
+        btn.textContent = "در حال ارسال...";
+
+        try {
+          await fetch(APPS_SCRIPT_URL, {
+            method: "POST",
+            mode: "no-cors",
+            headers: { "Content-Type": "text/plain;charset=utf-8" },
+            body: JSON.stringify(payload)
+          });
+
+          msg.className = "msg ok";
+          msg.textContent = `پاسخ شما با کد ثبت ${submissionId} با موفقیت ثبت شد. از همکاری شما سپاسگزاریم.`;
+          form.querySelectorAll("input, textarea, button").forEach((el) => { el.disabled = true; });
+          progressFill.style.width = "100%";
+          progressText.textContent = "۱۰۰٪";
+        } catch (err) {
+          msg.className = "msg err";
+          msg.textContent = "خطا در ارسال پاسخ. اتصال اینترنت یا آدرس اسکریپت را بررسی کنید.";
+          btn.disabled = false;
+          btn.textContent = form.dataset.group === "athletes"
+            ? "ارسال پاسخ ورزشکار"
+            : "ارسال پاسخ درمانگر/تایپیست";
+        }
+      });
+    });
+  </script>
+</body>
+</html>
